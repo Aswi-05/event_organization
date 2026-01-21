@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <title>Admin - Registration Count</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .count-box {
+      max-width: 600px;
+      margin: auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 25px 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .count-box p {
+      font-size: 18px;
+      margin: 12px 0;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 6px;
+      color: #222;
+    }
+
+    .empty {
+      color: #888;
+      font-style: italic;
+    }
+
+    .count-box a {
+      text-decoration: none;
+      color: #007BFF;
+      font-weight: bold;
+    }
+
+    .count-box a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<button class="back-btn" onclick="history.back()">⬅ Back</button>
+  <h2>🧑‍💼 Admin Dashboard - Registration Counts</h2>
+
+  <div class="count-box" id="countList">
+    <!-- Dynamic count data will appear here -->
+  </div>
+
+  <script>
+    const countList = document.getElementById("countList");
+    const keys = Object.keys(localStorage);
+    let found = false;
+
+    keys.forEach(key => {
+      if (key.startsWith("count_")) {
+        const count = localStorage.getItem(key);
+        const stripped = key.replace("count_", "").replace(/_/g, " "); // e.g., Club_Day 1 => Club Day 1
+        const [event, ...rest] = stripped.split(" ");
+        const day = rest.join(" ");
+        const eventFull = event + " " + day;
+        countList.innerHTML += `<p><a href="STUDENT.html?event=${event}&day=${day}">${eventFull}</a> ➜ ${count} registered</p>`;
+        found = true;
+      }
+    });
+
+    if (!found) {
+      countList.innerHTML = `<p class="empty">No registrations yet.</p>`;
+    }
+  </script>
+
+</body>
+</html>

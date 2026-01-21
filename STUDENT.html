@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.card{
+  background:#fff;
+  padding:30px 40px;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+  width:450px;
+}
+.card h2{text-align:center;margin-bottom:25px}
+input{margin-bottom:15px}
+.success{color:green;text-align:center;font-weight:bold}
+</style>
+</head>
+<body>
+
+<button class="back-btn" onclick="history.back()">⬅ Back</button>
+
+<div class="card">
+<h2 id="title"></h2>
+
+<form id="form">
+<input id="name" placeholder="Name" required>
+<input placeholder="Roll Number" required>
+<input placeholder="Phone Number" required>
+<input placeholder="Personal Email" required>
+<input placeholder="College Email" required>
+<input type="number" min="1" placeholder="No. of Members" required>
+<button>Register</button>
+</form>
+
+<p class="success" id="msg" style="display:none;">🎉 Registration Successful</p>
+</div>
+
+<script>
+const p = new URLSearchParams(location.search);
+const event = p.get("event");
+const day   = p.get("day");
+
+const title = document.getElementById("title");
+const form  = document.getElementById("form");
+
+if (!event || !day) {
+  title.innerText = "No event selected";
+  form.innerHTML = `
+    <p style="text-align:center;color:#555;">
+      Please select an event and day from the admin section.
+    </p>
+  `;
+} else {
+  title.innerText = `Register for ${event} - ${day}`;
+
+  form.onsubmit = e => {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    let cKey = `count_${event}_${day}`;
+    let nKey = `names_${event}_${day}`;
+
+    let count = parseInt(localStorage.getItem(cKey) || 0) + 1;
+    localStorage.setItem(cKey, count);
+
+    let names = JSON.parse(localStorage.getItem(nKey) || "[]");
+    names.push(name);
+    localStorage.setItem(nKey, JSON.stringify(names));
+
+    form.style.display = "none";
+    document.getElementById("msg").style.display = "block";
+
+    setTimeout(() => location.href = "count.html", 1500);
+  };
+}
+</script>
+
+
+</body>
+</html>

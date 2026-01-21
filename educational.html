@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+  <title>Educational Events</title></head>
+<body>
+  <button class="back-btn" onclick="history.back()">⬅ Back</button>
+<div class="container">
+<h1>Educational Events</h1>
+<div class="links" id="eventsContainer">
+<a href="plan_days.html?event=Hackathon">Hackathon</a>
+<a href="plan_days.html?event=Club">Club</a>
+<a href="plan_days.html?event=Quiz">Quiz</a>
+<a href="plan_days.html?event=Workshop">Workshop</a>
+<button onclick="addEvent()">+ Add Event</button>
+</div>
+</div>
+
+<script>
+function addEvent(){
+  let e = prompt("Enter new event name");
+  if(!e) return;
+  let a = document.createElement("a");
+  a.href = `plan_days.html?event=${encodeURIComponent(e)}`;
+  a.textContent = e;
+  document.getElementById("eventsContainer").insertBefore(a, event.target);
+}
+</script>
+</body>
+</html>

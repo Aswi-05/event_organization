@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Plan Days</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="back-btn" onclick="history.back()">⬅ Back</button>
+
+<h1 id="heading" style="text-align:center;"></h1>
+
+<div id="days" class="day-container"></div>
+
+<div style="text-align:center;">
+  <button class="add-day" onclick="addDay()">+ Add Day</button>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const eventName = params.get("event");
+document.getElementById("heading").innerText = "Select Day for " + eventName;
+
+let dayCount = 3;
+const daysDiv = document.getElementById("days");
+
+function render(){
+  daysDiv.innerHTML = "";
+  for(let i=1;i<=dayCount;i++){
+    let a = document.createElement("a");
+    a.href = `STUDENT.html?event=${eventName}&day=Day ${i}`;
+    a.innerText = `Day ${i}`;
+    a.className = "day-card";
+    daysDiv.appendChild(a);
+  }
+}
+function addDay(){
+  dayCount++;
+  render();
+}
+render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Registration Count</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.page{
+  min-height:100vh;
+  padding:80px 40px 40px;
+  background:linear-gradient(135deg,#f0f4f8,#d9e2ec);
+}
+
+.heading{
+  text-align:center;
+  font-size:28px;
+  margin-bottom:40px;
+  color:#2c3e50;
+}
+
+/* Grid layout */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* Card */
+.count-card{
+  background:#ffffff;
+  padding:25px 28px;
+  border-radius:15px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.15);
+  transition:transform .2s;
+}
+
+.count-card:hover{
+  transform:translateY(-4px);
+}
+
+.count-card h3{
+  margin:0 0 12px;
+  color:#344e41;
+  font-size:20px;
+}
+
+.count-card p{
+  font-size:18px;
+  margin:6px 0;
+}
+
+.count-card a{
+  display:inline-block;
+  margin-top:12px;
+  text-decoration:none;
+  color:#007bff;
+  font-weight:bold;
+}
+
+.count-card a:hover{
+  text-decoration:underline;
+}
+
+.empty{
+  text-align:center;
+  color:#777;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<button class="back-btn" onclick="history.back()">⬅ Back</button>
+
+<div class="page">
+  <div class="heading">📊 Registration Summary</div>
+  <div id="list" class="grid"></div>
+</div>
+
+<script>
+const list = document.getElementById("list");
+let found = false;
+
+Object.keys(localStorage).forEach(key => {
+  if (key.startsWith("count_")) {
+    found = true;
+    const label = key.replace("count_", "");
+    const formatted = label.replaceAll("_", " ");
+
+    list.innerHTML += `
+      <div class="count-card">
+        <h3>${formatted}</h3>
+        <p>Total Registrations: <b>${localStorage[key]}</b></p>
+        <a href="registrations.html?key=${label}">
+          View Registered Students →
+        </a>
+      </div>
+    `;
+  }
+});
+
+if (!found) {
+  list.innerHTML = `<p class="empty">No registrations yet.</p>`;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event Timings</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.page{
+  min-height:100vh;
+  padding-top:80px;
+  background:linear-gradient(135deg,#f0f4f8,#d9e2ec);
+}
+.card{
+  background:#fff;
+  padding:30px;
+  border-radius:15px;
+  width:480px;
+  margin:auto;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+.slot{
+  padding:10px 12px;
+  margin:8px 0;
+  border-radius:8px;
+  background:#e8f5e9;
+  font-weight:500;
+}
+.add{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  background:#3498db;
+  color:white;
+  cursor:pointer;
+}
+.add:hover{background:#2980b9;}
+</style>
+</head>
+
+<body>
+
+<button class="back-btn" onclick="history.back()">⬅ Back</button>
+
+<div class="page">
+  <div class="card">
+    <h2 id="title"></h2>
+    <div id="slots"></div>
+    <button class="add" onclick="addSlot()">+ Add Time Slot</button>
+  </div>
+</div>
+
+<script>
+const p = new URLSearchParams(location.search);
+const event = p.get("event");
+const day = p.get("day");
+
+const title = document.getElementById("title");
+const slotsDiv = document.getElementById("slots");
+
+title.innerText = `${event} - ${day} Timings`;
+
+const key = `slots_${event}_${day}`;
+
+// ✅ DEFAULT TIME SLOTS
+const defaultSlots = [
+  "09:00 AM - 10:00 AM",
+  "10:00 AM - 11:00 AM",
+  "11:15 AM - 12:15 PM",
+  "01:00 PM - 02:00 PM",
+  "02:00 PM - 03:00 PM"
+];
+
+let slots = JSON.parse(localStorage.getItem(key));
+
+// If no data exists, initialize defaults
+if (!slots) {
+  slots = defaultSlots;
+  localStorage.setItem(key, JSON.stringify(slots));
+}
+
+function render(){
+  slotsDiv.innerHTML = "";
+  slots.forEach(s => {
+    slotsDiv.innerHTML += `<div class="slot">${s}</div>`;
+  });
+}
+
+function addSlot(){
+  const s = prompt("Enter time slot (e.g., 03:00 PM - 04:00 PM)");
+  if(!s) return;
+  slots.push(s);
+  localStorage.setItem(key, JSON.stringify(slots));
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

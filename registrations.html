@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Registered Students</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.card{
+background:#fff;
+padding:30px;
+border-radius:15px;
+width:450px;
+margin:auto;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+li{margin:8px 0}
+</style>
+</head>
+<body>
+
+<button class="back-btn" onclick="history.back()">⬅ Back</button>
+
+<div class="card">
+<h2 id="title"></h2>
+<ul id="names"></ul>
+</div>
+
+<script>
+const key=new URLSearchParams(location.search).get("key");
+document.getElementById("title").innerText=key.replaceAll("_"," ");
+
+let names=JSON.parse(localStorage.getItem("names_"+key)||"[]");
+const ul=document.getElementById("names");
+
+if(names.length===0){
+ul.innerHTML="<li>No registrations</li>";
+}else{
+names.forEach(n=>{
+ul.innerHTML+=`<li>${n}</li>`;
+});
+}
+</script>
+
+</body>
+</html>
